@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Soundhouse Academy | Coming Soon</title>
+  <title>SoundHouse Academy</title>
 
   <style>
     * {
@@ -12,82 +12,352 @@
       box-sizing: border-box;
     }
 
+    html {
+      scroll-behavior: smooth;
+    }
+
     body {
-      min-height: 100vh;
+      font-family: Arial, Helvetica, sans-serif;
       background:
-        radial-gradient(circle at center, rgba(255,255,255,0.08), transparent 35%),
+        radial-gradient(circle at center, rgba(255,255,255,0.06), transparent 34%),
         linear-gradient(135deg, #050505 0%, #111111 45%, #000000 100%);
       color: #ffffff;
-      font-family: Arial, Helvetica, sans-serif;
+      line-height: 1.6;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    .container {
+      width: min(1100px, calc(100% - 40px));
+      margin: 0 auto;
+    }
+
+    .hero {
+      min-height: 100vh;
       display: flex;
       align-items: center;
-      justify-content: center;
       text-align: center;
-      padding: 30px;
+      padding: 80px 0;
     }
 
-    .wrap {
-      max-width: 900px;
+    .hero-inner {
+      width: 100%;
     }
 
-    .mark {
-      font-size: 14px;
+    .eyebrow {
+      font-size: 13px;
       letter-spacing: 6px;
       text-transform: uppercase;
-      color: #b8b8b8;
-      margin-bottom: 28px;
+      color: #aaaaaa;
+      margin-bottom: 24px;
     }
 
     h1 {
-      font-size: clamp(3rem, 9vw, 7.5rem);
+      font-size: clamp(3rem, 9vw, 7rem);
       line-height: 0.9;
       text-transform: uppercase;
-      letter-spacing: 4px;
+      letter-spacing: 3px;
       font-weight: 800;
+      margin-bottom: 28px;
     }
 
-    .subtitle {
-      margin-top: 32px;
-      font-size: clamp(1.1rem, 2vw, 1.45rem);
-      color: #d0d0d0;
-      line-height: 1.7;
+    .tagline {
+      max-width: 850px;
+      margin: 0 auto 18px;
+      font-size: clamp(1.3rem, 2.5vw, 2rem);
+      font-weight: 600;
+      color: #f1f1f1;
     }
 
-    .coming {
-      margin-top: 45px;
-      font-size: 14px;
+    .intro {
+      max-width: 760px;
+      margin: 0 auto;
+      color: #bbbbbb;
+      font-size: 1.05rem;
+    }
+
+    .launching {
+      margin-top: 42px;
+      font-size: 13px;
       letter-spacing: 5px;
       text-transform: uppercase;
       color: #ffffff;
     }
 
-    .footer {
-      position: fixed;
-      bottom: 24px;
-      left: 0;
-      width: 100%;
+    section {
+      padding: 100px 0;
+      border-top: 1px solid rgba(255,255,255,0.08);
+    }
+
+    .section-label {
+      font-size: 12px;
+      letter-spacing: 5px;
+      text-transform: uppercase;
+      color: #9c9c9c;
+      margin-bottom: 18px;
+    }
+
+    h2 {
+      font-size: clamp(2rem, 5vw, 4rem);
+      line-height: 1.05;
+      margin-bottom: 26px;
+    }
+
+    .lead {
+      max-width: 850px;
+      font-size: 1.2rem;
+      color: #d3d3d3;
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 24px;
+      margin-top: 50px;
+    }
+
+    .card {
+      border: 1px solid rgba(255,255,255,0.12);
+      background: rgba(255,255,255,0.025);
+      padding: 34px;
+      min-height: 270px;
+    }
+
+    .card h3 {
+      font-size: 1.35rem;
+      margin-bottom: 16px;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+    }
+
+    .card p {
+      color: #bbbbbb;
+    }
+
+    .vision {
+      max-width: 900px;
+    }
+
+    .vision p {
+      margin-bottom: 18px;
+      font-size: 1.1rem;
+      color: #cccccc;
+    }
+
+    .statement {
+      margin-top: 38px;
+      padding-left: 24px;
+      border-left: 3px solid #ffffff;
+      font-size: clamp(1.4rem, 3vw, 2.2rem);
+      line-height: 1.35;
+      font-weight: 700;
+    }
+
+    .partners {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-top: 35px;
+    }
+
+    .pill {
+      border: 1px solid rgba(255,255,255,0.2);
+      padding: 10px 16px;
+      font-size: 0.9rem;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+    }
+
+    .contact {
+      text-align: center;
+    }
+
+    .contact-email {
+      display: inline-block;
+      margin-top: 30px;
+      font-size: clamp(1.15rem, 3vw, 1.7rem);
+      border-bottom: 1px solid rgba(255,255,255,0.45);
+      padding-bottom: 5px;
+    }
+
+    footer {
+      padding: 35px 20px;
+      text-align: center;
+      border-top: 1px solid rgba(255,255,255,0.08);
+      color: #777777;
       font-size: 12px;
       letter-spacing: 2px;
-      color: #777;
+    }
+
+    @media (max-width: 800px) {
+      .grid {
+        grid-template-columns: 1fr;
+      }
+
+      section {
+        padding: 70px 0;
+      }
+
+      .card {
+        min-height: 0;
+      }
     }
   </style>
 </head>
 
 <body>
-  <main class="wrap">
-    <div class="mark">United Kingdom</div>
 
-    <h1>Soundhouse<br>Academy</h1>
+  <header class="hero">
+    <div class="container hero-inner">
+      <div class="eyebrow">United Kingdom</div>
 
-    <p class="subtitle">
-      A new home for music, performance, production and creative development.
-    </p>
+      <h1>SoundHouse<br>Academy</h1>
 
-    <div class="coming">Coming Soon</div>
-  </main>
+      <div class="tagline">
+        Equipping people. Strengthening churches. Serving communities.
+      </div>
 
-  <div class="footer">
-    © Soundhouse Academy
-  </div>
+      <p class="intro">
+        SoundHouse Academy is a Christian initiative being developed in Ipswich, Suffolk,
+        with a simple mission: to develop people's skills and help them use those skills
+        in service of churches and their communities.
+      </p>
+
+      <div class="launching">Launching in Ipswich</div>
+    </div>
+  </header>
+
+  <section>
+    <div class="container">
+      <div class="section-label">Our Mission</div>
+
+      <h2>Equipping people to serve.</h2>
+
+      <p class="lead">
+        Music is at the heart of what we are building, but the vision extends beyond music.
+        SoundHouse aims to develop musicians, worship teams, sound engineers, media volunteers
+        and future leaders, giving them practical experience and helping connect their skills
+        with churches that need support.
+      </p>
+
+      <p class="lead" style="margin-top: 22px;">
+        Alongside this, SoundHouse intends to use its programmes and resources to serve the wider
+        community through practical education, skills development and community activities.
+      </p>
+    </div>
+  </section>
+
+  <section>
+    <div class="container">
+      <div class="section-label">What We Are Building</div>
+
+      <h2>Practical training with a purpose.</h2>
+
+      <div class="grid">
+
+        <div class="card">
+          <h3>Equip</h3>
+          <p>
+            Practical training in music, worship, live sound, media and related skills,
+            focused on real-world application rather than theory alone.
+          </p>
+        </div>
+
+        <div class="card">
+          <h3>Serve</h3>
+          <p>
+            Teams and individuals developed through SoundHouse will be encouraged to support
+            churches, worship events and Christian initiatives wherever help is needed.
+          </p>
+        </div>
+
+        <div class="card">
+          <h3>Community</h3>
+          <p>
+            SoundHouse will also support the wider community through practical education,
+            English-language development, mentoring and other programmes as real needs emerge.
+          </p>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <div class="container vision">
+      <div class="section-label">The Vision</div>
+
+      <h2>More than a music school.</h2>
+
+      <p>
+        SoundHouse is being designed as a place where people do more than learn.
+        The goal is to help people grow, gain confidence, develop practical skills
+        and then use those skills in service of others.
+      </p>
+
+      <p>
+        We want to help strengthen local churches by developing musicians, worship teams,
+        technical volunteers and leaders who can serve where they are genuinely needed.
+      </p>
+
+      <p>
+        The model is being built to remain flexible and modular, so that the mission is not
+        dependent on one particular building and can grow wherever there is genuine demand
+        and the right people to serve.
+      </p>
+
+      <div class="statement">
+        Build people. Equip them well. Send them out to serve.
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <div class="container">
+      <div class="section-label">Partnership</div>
+
+      <h2>A home for the mission.</h2>
+
+      <p class="lead">
+        We are currently developing the first SoundHouse model in Ipswich and are open to
+        conversations with churches, Christian organisations, property owners, volunteers
+        and supporters who share the desire to strengthen churches and serve local communities.
+      </p>
+
+      <div class="partners">
+        <div class="pill">Churches</div>
+        <div class="pill">Musicians</div>
+        <div class="pill">Volunteers</div>
+        <div class="pill">Christian Organisations</div>
+        <div class="pill">Property Partners</div>
+        <div class="pill">Supporters</div>
+      </div>
+    </div>
+  </section>
+
+  <section class="contact">
+    <div class="container">
+      <div class="section-label">Get In Touch</div>
+
+      <h2>Let's build something that serves.</h2>
+
+      <p class="lead" style="margin: 0 auto;">
+        If you believe there may be a way to work together, support the mission or help us serve
+        churches and communities more effectively, we would be glad to hear from you.
+      </p>
+
+      <a class="contact-email" href="mailto:christian@soundhouseacademy.co.uk">
+        christian@soundhouseacademy.co.uk
+      </a>
+    </div>
+  </section>
+
+  <footer>
+    © SoundHouse Academy Ltd · Ipswich, Suffolk · United Kingdom
+  </footer>
+
 </body>
 </html>
